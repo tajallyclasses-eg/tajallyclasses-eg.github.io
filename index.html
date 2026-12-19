@@ -83,7 +83,7 @@ h1,h2,h3,.logo{color:var(--head)}
 .hl{color:var(--hl)}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.hl{background-image:linear-gradient(168deg,var(--hl1) 0%,var(--hl2) 35%,var(--hl3) 50%,var(--hl2) 65%,var(--hl1) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
 .stage{background:var(--surface);border:1.5px solid var(--line);border-top:8px solid var(--c);border-radius:20px;padding:20px}
-.s1{--c:var(--stage1);--c-ink:var(--stage1-ink)}.s2{--c:var(--stage2);--c-ink:var(--stage2-ink)}.s3{--c:var(--stage3);--c-ink:var(--stage3-ink)}
+.s1{--c:var(--stage1);--c-ink:var(--stage1-ink)}.s2{--c:var(--stage2);--c-ink:var(--stage2-ink)}.s3{--c:var(--stage3);--c-ink:var(--stage3-ink)}.s4{--c:#2F6B4F;--c-ink:#FFFDF8}
 .stage h3{display:inline-block;background:var(--c);color:var(--c-ink);border-radius:999px;padding:2px 14px;margin:0 0 10px;font-size:16px;line-height:1.65;font-weight:700}
 .sec{margin-top:30px}
 .card ul{margin:4px 0 10px;padding-inline-start:20px}
@@ -103,6 +103,8 @@ nav a{white-space:nowrap;flex:0 0 auto;padding:5px 10px;font-size:14px;font-weig
 @media print{.hl{background-image:none;color:var(--hl);-webkit-text-fill-color:currentColor}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .faq{display:grid;gap:10px;margin-top:16px}.qa{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}.qa .q{margin:0;font-size:17px;font-weight:800;color:var(--head);line-height:1.5}.qt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;margin:0;padding:16px 18px;font:inherit;color:inherit;text-align:start;cursor:pointer;-webkit-appearance:none;appearance:none}.qt:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;border-radius:14px}.chev{width:18px;height:18px;flex:0 0 auto;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}.qa.open .chev{transform:rotate(180deg)}.a{padding:0 18px 16px;color:var(--body);line-height:1.9;border-top:1px solid var(--line);padding-top:14px;margin-top:0}.a[hidden]{display:none}@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+
+@media (min-width:761px){.grid.stages{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -127,10 +129,11 @@ nav a{white-space:nowrap;flex:0 0 auto;padding:5px 10px;font-size:14px;font-weig
 
 </div></div>
 <div class="sec"><h2>لكل مرحلة اهتمامها</h2>
-<div class="grid">
+<div class="grid stages">
 <div class="stage s1"><h3>ابتدائي</h3><p class="muted">بداية قوية بأساس سليم وأسلوب مبسّط.</p></div>
 <div class="stage s2"><h3>إعدادي</h3><p class="muted">تثبيت المهارات وبناء الثقة.</p></div>
 <div class="stage s3"><h3>ثانوي</h3><p class="muted">تركيز ومراجعة ومتابعة دقيقة.</p></div>
+<div class="stage s4"><h3>قرآن وعلوم شرعية</h3><p class="muted">تلاوة وتجويد ومواد شرعية، بمتابعة هادئة.</p></div>
 </div></div>
 <div class="sec"><h2>تطمّن على مستوى ابنك</h2>
 <div class="grid">
