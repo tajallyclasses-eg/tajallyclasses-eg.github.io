@@ -116,11 +116,17 @@ nav a{white-space:nowrap;flex:0 0 auto;padding:5px 10px;font-size:14px;font-weig
 
 @media (min-width:761px){.grid.stages{grid-template-columns:repeat(4,1fr)}}
 
-.bookfab{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--brand);color:var(--on-brand);text-decoration:none;border:1px solid rgba(20,33,61,.12);-webkit-tap-highlight-color:transparent;box-shadow:0 4px 12px rgba(20,33,61,.18)}
+.bookfab{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--brand);color:var(--on-brand);border:1px solid rgba(20,33,61,.12);-webkit-tap-highlight-color:transparent;box-shadow:0 4px 12px rgba(20,33,61,.18);flex:0 0 auto;width:40px;height:40px;margin-inline-start:auto;margin-inline-end:0;order:99;padding:0;cursor:pointer}
 .bookfab:active{transform:scale(.96)}
 .bookfab svg{display:block}
-.bookfab-in{flex:0 0 auto;width:40px;height:40px;margin-inline-start:auto;margin-inline-end:0;order:99}
-@media print{.bookfab{display:none}}
+.sharemenu{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(20,33,61,.45)}
+.sharemenu.on{display:flex}
+.sharemenu .sheet{width:100%;max-width:520px;background:var(--surface);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;direction:rtl}
+.sharemenu .sh-title{font-weight:800;color:var(--head);margin:2px 2px 4px}
+.sharemenu .sh-item{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 15px/1.2 inherit;text-decoration:none;cursor:pointer}
+.sharemenu .sh-item:active{background:var(--gold-soft)}
+.sharemenu .sh-close{justify-content:center;color:var(--muted);border:0;background:transparent;font-weight:700}
+@media print{.bookfab,.sharemenu{display:none!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -148,7 +154,7 @@ nav a{white-space:nowrap;flex:0 0 auto;padding:5px 10px;font-size:14px;font-weig
 <a href="#portal" data-v="portal">بوابة الطالب</a>
 <a class="t" href="#teachers" data-v="teachers">للمدرسين</a>
 <a href="#contact" data-v="contact">تواصل معنا</a>
-</nav><a class="bookfab bookfab-in" href="https://tajallyclasses-eg.github.io/Phonics-by-eman/" aria-label="الكتاب التفاعلي للصوتيات" title="الكتاب التفاعلي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 13.4l7.2 4.2M15.6 6.4L8.4 10.6"/></svg></a></div></header>
+</nav><button type="button" class="bookfab" id="shareBtn" aria-label="مشاركة الموقع" title="مشاركة الموقع"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 13.4l7.2 4.2M15.6 6.4L8.4 10.6"/></svg></button></div></header>
 
 <main>
 <section class="view" id="v-home">
@@ -494,6 +500,44 @@ window.addEventListener("resize",sync);
 window.addEventListener("pageshow",sync);
 fxWatch(document.querySelector(".tabbar"));
 sync();
+})();
+</script>
+
+<div class="sharemenu" id="shareMenu" role="dialog" aria-modal="true" aria-label="مشاركة الموقع">
+<div class="sheet">
+<div class="sh-title">شارك الموقع</div>
+<a class="sh-item" id="shWa" href="#" target="_blank" rel="noopener">واتساب</a>
+<a class="sh-item" id="shMs" href="#" target="_blank" rel="noopener">ماسنجر</a>
+<a class="sh-item" id="shFb" href="#" target="_blank" rel="noopener">فيسبوك</a>
+<button type="button" class="sh-item" id="shCopy">نسخ الرابط</button>
+<button type="button" class="sh-item sh-close" id="shClose">إغلاق</button>
+</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('shareBtn'), menu=document.getElementById('shareMenu');
+  function url(){ return location.origin + location.pathname; }
+  function fill(){
+    var u=encodeURIComponent(url());
+    document.getElementById('shWa').href='https://wa.me/?text='+u;
+    document.getElementById('shMs').href='fb-messenger://share/?link='+u;
+    document.getElementById('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  }
+  function open(){ fill(); menu.classList.add('on'); }
+  function close(){ menu.classList.remove('on'); }
+  btn.addEventListener('click', function(){
+    var data={title:document.title, text:'تجلّي – دروس أونلاين', url:url()};
+    if(navigator.share){
+      navigator.share(data).catch(function(err){ if(!err || err.name!=='AbortError'){ open(); } });
+    } else { open(); }
+  });
+  document.getElementById('shClose').addEventListener('click', close);
+  menu.addEventListener('click', function(e){ if(e.target===menu) close(); });
+  document.getElementById('shCopy').addEventListener('click', function(){
+    var t=url(), done=function(){ close(); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ window.prompt('انسخ الرابط', t); }); }
+    else { window.prompt('انسخ الرابط', t); }
+  });
 })();
 </script>
 </body>
