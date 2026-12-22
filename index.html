@@ -115,6 +115,12 @@ nav a{white-space:nowrap;flex:0 0 auto;padding:5px 10px;font-size:14px;font-weig
 .faq{display:grid;gap:10px;margin-top:16px}.qa{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}.qa .q{margin:0;font-size:17px;font-weight:800;color:var(--head);line-height:1.5}.qt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;margin:0;padding:16px 18px;font:inherit;color:inherit;text-align:start;cursor:pointer;-webkit-appearance:none;appearance:none}.qt:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;border-radius:14px}.chev{width:18px;height:18px;flex:0 0 auto;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}.qa.open .chev{transform:rotate(180deg)}.a{padding:0 18px 16px;color:var(--body);line-height:1.9;border-top:1px solid var(--line);padding-top:14px;margin-top:0}.a[hidden]{display:none}@media (prefers-reduced-motion:reduce){.chev{transition:none}}
 
 @media (min-width:761px){.grid.stages{grid-template-columns:repeat(4,1fr)}}
+
+.bookfab{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--brand);color:var(--on-brand);text-decoration:none;border:1px solid rgba(20,33,61,.12);-webkit-tap-highlight-color:transparent;box-shadow:0 4px 12px rgba(20,33,61,.18)}
+.bookfab:active{transform:scale(.96)}
+.bookfab svg{display:block}
+.bookfab-in{flex:0 0 auto;width:40px;height:40px;margin-inline-start:auto;margin-inline-end:0;order:99}
+@media print{.bookfab{display:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -142,7 +148,7 @@ nav a{white-space:nowrap;flex:0 0 auto;padding:5px 10px;font-size:14px;font-weig
 <a href="#portal" data-v="portal">بوابة الطالب</a>
 <a class="t" href="#teachers" data-v="teachers">للمدرسين</a>
 <a href="#contact" data-v="contact">تواصل معنا</a>
-</nav></div></header>
+</nav><a class="bookfab bookfab-in" href="https://tajallyclasses-eg.github.io/Phonics-by-eman/" aria-label="الكتاب التفاعلي للصوتيات" title="الكتاب التفاعلي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 13.4l7.2 4.2M15.6 6.4L8.4 10.6"/></svg></a></div></header>
 
 <main>
 <section class="view" id="v-home">
